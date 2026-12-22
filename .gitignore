@@ -1,0 +1,25 @@
+# Never commit keys, source code, or large release binaries to Git history
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.gd
+*.gdc
+*.cs
+*.pck
+*.apk
+*.aab
+*.so
+*.dll
+*.exe
+*.ogg
+*.wav
+*.mp3
+*.glb
+*.gltf
+*.png
+*.jpg
+.env
+*.secret
