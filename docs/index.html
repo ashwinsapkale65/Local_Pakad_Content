@@ -3,94 +3,991 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Local Pakad! — Privacy Policy</title>
+  <meta name="theme-color" content="#09152d">
+  <meta name="description" content="Official privacy policy for Local Pakad! (लोकल पकड!) by Koli Developers — offline-first Mumbai local runner with zero ads, zero tracking, and zero accounts.">
+  <title>Local Pakad! — Privacy Policy · Koli Developers</title>
   <style>
-    :root { color-scheme: light dark; }
-    body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
-      line-height: 1.6;
+    :root {
+      --night: #081329;
+      --navy: #0f2144;
+      --card: rgba(16, 35, 70, 0.78);
+      --card-solid: #102346;
+      --border: rgba(31, 224, 200, 0.24);
+      --border-gold: rgba(255, 203, 47, 0.35);
+      --sun: #ffcb2f;
+      --amber: #ff9f1c;
+      --teal: #1fe0c8;
+      --teal-soft: #7ff4e5;
+      --violet: #a77bff;
+      --cream: #f8f4e8;
+      --muted: #b8c7e0;
+      --ink: #071024;
+      --radius: 22px;
+      --shadow: 0 24px 60px rgba(2, 8, 22, 0.55);
+      --font-display: "Trebuchet MS", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      --font-body: "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans Devanagari", sans-serif;
     }
-    h1, h2 { line-height: 1.25; }
-    code { font-size: 0.95em; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--cream);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      background:
+        radial-gradient(900px 520px at 8% -6%, rgba(31, 224, 200, 0.20), transparent 60%),
+        radial-gradient(760px 460px at 94% 2%, rgba(167, 123, 255, 0.22), transparent 58%),
+        radial-gradient(640px 420px at 50% 44%, rgba(255, 203, 47, 0.08), transparent 65%),
+        linear-gradient(180deg, #071126 0%, #0b1936 48%, #071024 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle diagonal rail-sleeper backdrop texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 80%);
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px 72px;
+    }
+
+    /* Top navigation bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--cream);
+      font-family: var(--font-display);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      font-size: 1.05rem;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--sun), var(--amber));
+      box-shadow: 0 8px 22px rgba(255, 191, 47, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      border: 2px solid var(--ink);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--teal-soft);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--cream);
+      background: rgba(31, 224, 200, 0.1);
+      border-color: var(--border);
+      outline: none;
+    }
+
+    /* Hero card */
+    .hero {
+      position: relative;
+      margin-top: 14px;
+      padding: 42px 38px 34px;
+      border-radius: 30px;
+      background:
+        linear-gradient(135deg, rgba(16, 40, 82, 0.92) 0%, rgba(12, 26, 56, 0.92) 55%, rgba(33, 21, 66, 0.92) 100%);
+      border: 1.5px solid rgba(255, 203, 47, 0.28);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(480px 260px at 88% 30%, rgba(31, 224, 200, 0.18), transparent 70%);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(31, 224, 200, 0.12);
+      border: 1px solid rgba(31, 224, 200, 0.42);
+      color: var(--teal-soft);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 12px var(--teal);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    h1 {
+      margin: 16px 0 6px;
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 5vw, 3.45rem);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      text-shadow: 0 4px 0 rgba(7, 16, 36, 0.65);
+    }
+
+    h1 .gold {
+      background: linear-gradient(180deg, #ffe066 0%, var(--sun) 55%, var(--amber) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+    }
+
+    .mr-tag {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--sun);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-copy {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), #12b8a6);
+      color: var(--ink);
+      box-shadow: 0 10px 26px rgba(31, 224, 200, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--cream);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* Inline SVG Mumbai local visual card */
+    .art-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(11, 25, 56, 0.9), rgba(28, 17, 62, 0.85));
+      border: 1px solid rgba(167, 123, 255, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .art-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+    }
+
+    .route-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(8, 19, 41, 0.72);
+      border: 1px solid rgba(31, 224, 200, 0.2);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal-soft);
+    }
+
+    .route-strip span:nth-child(2) { color: var(--sun); }
+
+    /* Ticket-style metadata strip */
+    .ticket {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1.5px dashed rgba(255, 203, 47, 0.32);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ticket-item {
+      background: rgba(7, 17, 38, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 11px 14px;
+    }
+
+    .ticket-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--sun);
+      margin-bottom: 3px;
+    }
+
+    .ticket-value {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cream);
+      word-break: break-word;
+    }
+
+    .ticket-value code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--teal-soft);
+    }
+
+    /* Four zero-badges row */
+    .badges {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .badge {
+      padding: 18px 18px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(3, 10, 26, 0.32);
+    }
+
+    .badge-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--sun);
+    }
+
+    .badge-label {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .badge-note {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Policy sections grid */
+    .section-title {
+      margin: 44px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 10px;
+      height: 26px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--teal), var(--violet));
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 26px 26px 24px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 38px rgba(2, 9, 24, 0.38);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(31, 224, 200, 0.38);
+      transform: translateY(-2px);
+    }
+
+    .card.wide { grid-column: 1 / -1; }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(31, 224, 200, 0.18), rgba(167, 123, 255, 0.18));
+      border: 1px solid rgba(31, 224, 200, 0.35);
+      color: var(--teal-soft);
+    }
+
+    .icon.gold {
+      background: linear-gradient(135deg, rgba(255, 203, 47, 0.2), rgba(255, 159, 28, 0.15));
+      border-color: var(--border-gold);
+      color: var(--sun);
+    }
+
+    .card h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--cream);
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .card p:last-child,
+    .card ul:last-child { margin-bottom: 0; }
+
+    .card ul {
+      margin: 0 0 12px;
+      padding-left: 19px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card li { margin-bottom: 7px; }
+    .card strong { color: var(--cream); }
+
+    .card a {
+      color: var(--teal-soft);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(127, 244, 229, 0.45);
+    }
+
+    .card a:hover {
+      color: var(--sun);
+      border-bottom-color: var(--sun);
+    }
+
+    .card code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.85em;
+      color: #d9f9f5;
+      background: rgba(8, 19, 41, 0.72);
+      border: 1px solid rgba(31, 224, 200, 0.18);
+      padding: 1px 6px;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+
+    .hosts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .host-chip {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--teal-soft);
+      background: rgba(8, 19, 41, 0.8);
+      border: 1px solid rgba(31, 224, 200, 0.25);
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(255, 203, 47, 0.08);
+      border-left: 4px solid var(--sun);
+      color: #f4ebd0;
+      font-size: 0.91rem;
+    }
+
+    /* Route timeline strip for Your Choices */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .step {
+      padding: 14px;
+      border-radius: 15px;
+      background: rgba(8, 19, 41, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sun), var(--amber));
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    .step strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .step span {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Contact card */
+    .contact-card {
+      margin-top: 22px;
+      padding: 28px 30px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(16, 42, 82, 0.92), rgba(40, 20, 74, 0.88));
+      border: 1.5px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card h2 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      color: var(--sun);
+    }
+
+    .contact-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--teal-soft);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--sun); }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .ticket { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards { grid-template-columns: 1fr; }
+      .hero { padding: 30px 24px 26px; }
+    }
+
+    @media (max-width: 480px) {
+      .wrap { padding: 0 14px 52px; }
+      .ticket, .steps { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .contact-card { padding: 22px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .dot { animation: none; }
+      .card, .btn { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy — Local Pakad!</h1>
-  <p>
-    <strong>App:</strong> Local Pakad! (लोकल पकड!)<br>
-    <strong>Package ID:</strong> <code>com.koli.localpakad</code><br>
-    <strong>Developer:</strong> Koli Developers<br>
-    <strong>Contact Email:</strong> <a href="mailto:kolidevelopers@gmail.com">kolidevelopers@gmail.com</a><br>
-    <strong>Effective Date:</strong> 2026-12-22
-  </p>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#top" id="top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="3" width="16" height="14" rx="4" fill="#081329"/>
+            <rect x="7" y="6" width="10" height="5" rx="1.5" fill="#1fe0c8"/>
+            <circle cx="8.5" cy="14" r="1.4" fill="#ffcb2f"/>
+            <circle cx="15.5" cy="14" r="1.4" fill="#ffcb2f"/>
+            <path d="M8 17.5L5.5 21M16 17.5L18.5 21" stroke="#081329" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>
+          LOCAL PAKAD!
+          <span class="brand-sub">Koli Developers</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Policy sections">
+        <a href="#summary">Summary</a>
+        <a href="#device-data">Device Data</a>
+        <a href="#network">Network</a>
+        <a href="#children">Children</a>
+        <a href="#choices">Your Choices</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
 
-  <h2>Summary</h2>
-  <p>
-    Local Pakad! is an offline-first single-player game for <strong>everyone (all ages)</strong>.
-    It has no login or account system, no ads, no analytics SDK, no in-app purchases, and no cloud save service.
-  </p>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div>
+            <span class="status-pill"><span class="dot" aria-hidden="true"></span>Official Privacy Policy · v1.0</span>
+            <h1 id="hero-title">LOCAL <span class="gold">PAKAD!</span></h1>
+            <p class="mr-tag">लोकल पकड! · Every Second Matters, Mumbaikar</p>
+            <p class="hero-copy">
+              An offline-first single-player Mumbai local game built for <strong>everyone (all ages)</strong>.
+              Your progress stays on your phone — with zero logins, zero ads, zero analytics, and zero in-app purchases.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#network">Read Full Policy</a>
+              <a class="btn btn-secondary" href="https://github.com/ashwinsapkale65/Local_Pakad_Content" target="_blank" rel="noopener noreferrer">Content Repository</a>
+            </div>
+          </div>
 
-  <h2>Data Stored on Your Device</h2>
-  <p>All game data stays inside the app's private Android storage (Android auto-backup is disabled):</p>
-  <ul>
-    <li><strong>Progress and settings:</strong> unlocked missions, star ratings, best times, in-game coins, shirt colors, selected commuter, language, subtitle/voice preferences, and volume/graphics options.</li>
-    <li><strong>Optional mission cache:</strong> when Content Updates are enabled in a release build, signed mission metadata, images, audio clips, and restricted static geometry are cached locally.</li>
-  </ul>
-  <p>Uninstalling the app or clearing its storage removes these files from your device.</p>
+          <div class="art-card" aria-hidden="true">
+            <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0b1f49"/>
+                  <stop offset="55%" stop-color="#1d2260"/>
+                  <stop offset="100%" stop-color="#351c5f"/>
+                </linearGradient>
+                <linearGradient id="sea" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#0a6b78"/>
+                  <stop offset="50%" stop-color="#14b8a6"/>
+                  <stop offset="100%" stop-color="#0f766e"/>
+                </linearGradient>
+                <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffcb2f" stop-opacity="0.7"/>
+                  <stop offset="100%" stop-color="#ffcb2f" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <rect width="380" height="230" fill="url(#sky)"/>
+              <!-- Soft stars -->
+              <circle cx="44" cy="34" r="1.6" fill="#fff" opacity="0.8"/>
+              <circle cx="96" cy="22" r="1.2" fill="#1fe0c8" opacity="0.75"/>
+              <circle cx="152" cy="40" r="1.5" fill="#fff" opacity="0.7"/>
+              <circle cx="312" cy="28" r="1.8" fill="#ffcb2f" opacity="0.85"/>
+              <circle cx="348" cy="54" r="1.2" fill="#fff" opacity="0.6"/>
+              <!-- Moon glow -->
+              <circle cx="298" cy="58" r="24" fill="#ffcb2f" opacity="0.16"/>
+              <circle cx="298" cy="58" r="14" fill="#ffe066"/>
+              <!-- Mumbai skyline -->
+              <g fill="#0c1836">
+                <rect x="18" y="88" width="32" height="72" rx="2"/>
+                <rect x="56" y="72" width="28" height="88" rx="2"/>
+                <rect x="90" y="96" width="40" height="64" rx="2"/>
+                <rect x="136" y="64" width="34" height="96" rx="2"/>
+                <rect x="176" y="84" width="26" height="76" rx="2"/>
+                <rect x="208" y="70" width="42" height="90" rx="2"/>
+                <rect x="256" y="92" width="30" height="68" rx="2"/>
+                <rect x="292" y="78" width="38" height="82" rx="2"/>
+                <rect x="336" y="98" width="30" height="62" rx="2"/>
+              </g>
+              <!-- Lit windows -->
+              <g fill="#ffcb2f" opacity="0.85">
+                <rect x="62" y="84" width="5" height="6" rx="1"/>
+                <rect x="72" y="84" width="5" height="6" rx="1"/>
+                <rect x="62" y="98" width="5" height="6" rx="1"/>
+                <rect x="144" y="76" width="6" height="7" rx="1"/>
+                <rect x="156" y="90" width="6" height="7" rx="1"/>
+                <rect x="216" y="82" width="6" height="6" rx="1"/>
+                <rect x="230" y="96" width="6" height="6" rx="1"/>
+                <rect x="302" y="92" width="6" height="6" rx="1"/>
+                <rect x="314" y="106" width="6" height="6" rx="1"/>
+              </g>
+              <g fill="#1fe0c8" opacity="0.8">
+                <rect x="26" y="102" width="5" height="6" rx="1"/>
+                <rect x="102" y="108" width="6" height="6" rx="1"/>
+                <rect x="184" y="96" width="5" height="6" rx="1"/>
+                <rect x="264" y="106" width="6" height="6" rx="1"/>
+                <rect x="344" y="110" width="5" height="6" rx="1"/>
+              </g>
+              <!-- Harbour sea band -->
+              <rect x="0" y="156" width="380" height="32" fill="url(#sea)" opacity="0.85"/>
+              <path d="M0 166 Q48 161 95 166 T190 166 T285 166 T380 166" fill="none" stroke="#7ff4e5" stroke-width="1.5" opacity="0.45"/>
+              <!-- Elevated rail bridge -->
+              <rect x="0" y="182" width="380" height="48" fill="#071124"/>
+              <line x1="0" y1="186" x2="380" y2="186" stroke="#ffcb2f" stroke-width="3" stroke-dasharray="14 8" opacity="0.9"/>
+              <line x1="0" y1="194" x2="380" y2="194" stroke="#1fe0c8" stroke-width="2" opacity="0.6"/>
+              <!-- Headlight beam -->
+              <polygon points="282,164 380,142 380,186" fill="url(#beam)"/>
+              <!-- Mumbai local train silhouette -->
+              <g>
+                <rect x="38" y="138" width="246" height="42" rx="10" fill="#f8f4e8"/>
+                <rect x="38" y="160" width="246" height="12" fill="#9b6bff"/>
+                <rect x="38" y="172" width="246" height="8" rx="2" fill="#ffcb2f"/>
+                <!-- Windows -->
+                <rect x="52" y="146" width="24" height="11" rx="2.5" fill="#0f2144"/>
+                <rect x="84" y="146" width="24" height="11" rx="2.5" fill="#0f2144"/>
+                <rect x="116" y="146" width="24" height="11" rx="2.5" fill="#0f2144"/>
+                <rect x="148" y="146" width="24" height="11" rx="2.5" fill="#0f2144"/>
+                <rect x="180" y="146" width="24" height="11" rx="2.5" fill="#0f2144"/>
+                <rect x="212" y="146" width="24" height="11" rx="2.5" fill="#0f2144"/>
+                <rect x="246" y="146" width="26" height="11" rx="3" fill="#1fe0c8"/>
+                <!-- Headlight -->
+                <circle cx="278" cy="166" r="4" fill="#ffe066"/>
+                <!-- Wheels -->
+                <circle cx="76" cy="183" r="6" fill="#1d3557" stroke="#7ff4e5" stroke-width="1.5"/>
+                <circle cx="152" cy="183" r="6" fill="#1d3557" stroke="#7ff4e5" stroke-width="1.5"/>
+                <circle cx="238" cy="183" r="6" fill="#1d3557" stroke="#7ff4e5" stroke-width="1.5"/>
+              </g>
+              <!-- Signal indicator -->
+              <rect x="334" y="128" width="12" height="28" rx="6" fill="#102346" stroke="#1fe0c8" stroke-width="1.5"/>
+              <circle cx="340" cy="136" r="3" fill="#ef4444" opacity="0.4"/>
+              <circle cx="340" cy="148" r="3.4" fill="#1fe0c8"/>
+              <rect x="339" y="156" width="2" height="28" fill="#475569"/>
+              <!-- Motion lines -->
+              <line x1="12" y1="150" x2="30" y2="150" stroke="#1fe0c8" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="4" y1="160" x2="28" y2="160" stroke="#ffcb2f" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="16" y1="170" x2="30" y2="170" stroke="#a77bff" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div class="route-strip">
+              <span>Kopar Khairane</span>
+              <span>● Vashi ●</span>
+              <span>Dadar</span>
+            </div>
+          </div>
+        </div>
 
-  <h2>Network Requests &amp; Hosting Logs</h2>
-  <p>
-    Bundled missions and offline voice clips require no internet connection. When Content Updates are enabled,
-    the app sends unauthenticated HTTPS GET requests to <strong>GitHub Releases</strong>
-    (<a href="https://github.com/ashwinsapkale65/Local_Pakad_Content">ashwinsapkale65/Local_Pakad_Content</a>)
-    via GitHub download hosts (<code>github.com</code>, <code>objects.githubusercontent.com</code>,
-    <code>release-assets.githubusercontent.com</code>, <code>github-releases.githubusercontent.com</code>,
-    and <code>raw.githubusercontent.com</code>). The app requests only <code>INTERNET</code> and
-    <code>ACCESS_NETWORK_STATE</code> permissions to fetch signed updates and honor the optional
-    Wi-Fi-only download setting.
-  </p>
-  <p>
-    GitHub may automatically process standard HTTP request metadata (such as IP address, timestamp,
-    requested path, and user agent) for delivery and security under the
-    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub Privacy Statement</a>.
-  </p>
-  <p>
-    The app itself does not intentionally transmit your name, email, location, contacts, device/advertising IDs,
-    camera, microphone, or gameplay progress to Koli Developers or third parties.
-  </p>
+        <div class="ticket" aria-label="Application details">
+          <div class="ticket-item">
+            <span class="ticket-label">Package ID</span>
+            <span class="ticket-value"><code>com.koli.localpakad</code></span>
+          </div>
+          <div class="ticket-item">
+            <span class="ticket-label">Developer</span>
+            <span class="ticket-value">Koli Developers</span>
+          </div>
+          <div class="ticket-item">
+            <span class="ticket-label">Audience</span>
+            <span class="ticket-value">Everyone (All Ages)</span>
+          </div>
+          <div class="ticket-item">
+            <span class="ticket-label">Effective Date</span>
+            <span class="ticket-value">2026-12-22</span>
+          </div>
+        </div>
+      </section>
 
-  <h2>Data Sharing</h2>
-  <p>No personal information is sold or shared for advertising or tracking. No third-party ad, analytics, social, or crash-reporting SDK is included.</p>
+      <section class="badges" id="summary" aria-label="Privacy highlights">
+        <div class="badge">
+          <span class="badge-num">0</span>
+          <span class="badge-label">Accounts / Logins</span>
+          <span class="badge-note">Start playing right away</span>
+        </div>
+        <div class="badge">
+          <span class="badge-num">0</span>
+          <span class="badge-label">Ads &amp; Trackers</span>
+          <span class="badge-note">No analytics or ad SDKs</span>
+        </div>
+        <div class="badge">
+          <span class="badge-num">0</span>
+          <span class="badge-label">In-App Purchases</span>
+          <span class="badge-note">Shirts unlock with earned coins</span>
+        </div>
+        <div class="badge">
+          <span class="badge-num">2</span>
+          <span class="badge-label">Minimal Permissions</span>
+          <span class="badge-note">Internet &amp; Network State only</span>
+        </div>
+      </section>
 
-  <h2>Children's Privacy</h2>
-  <p>
-    Local Pakad! is designed for <strong>everyone (all ages)</strong> and does not knowingly collect personal
-    information from children or other users. There is no account creation, chat, user-generated content, or
-    behavioral advertising. If you believe personal information was sent to us (for example, by email), please
-    contact <a href="mailto:kolidevelopers@gmail.com">kolidevelopers@gmail.com</a> and we will remove it.
-  </p>
+      <h2 class="section-title">Privacy Policy Details</h2>
 
-  <h2>Your Choices &amp; Deletion</h2>
-  <ul>
-    <li>Play bundled missions offline at any time.</li>
-    <li>Enable <strong>Settings → Content Updates → Wi-Fi only</strong> to restrict downloads to Wi-Fi.</li>
-    <li>Use <strong>Settings → Content Updates → Clear unused files</strong> to remove unused cached downloads.</li>
-    <li>Clear Android app storage or uninstall the app to delete all local data.</li>
-  </ul>
+      <div class="cards">
+        <article class="card" id="device-data">
+          <div class="card-head">
+            <span class="icon gold" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="3"/><line x1="10" y1="18" x2="14" y2="18"/>
+              </svg>
+            </span>
+            <h2>Data Stored on Your Device</h2>
+          </div>
+          <p>All game data stays inside the app's private Android storage. Android auto-backup is disabled (<code>user_data_backup/allow = false</code>).</p>
+          <ul>
+            <li><strong>Progress &amp; settings:</strong> unlocked missions, star ratings, best times, in-game coins, shirt colors, selected commuter, language, subtitle/voice preferences, and volume/graphics options.</li>
+            <li><strong>Optional mission cache:</strong> when Content Updates are enabled in a release build, signed mission metadata, thumbnails, audio clips, and restricted static geometry are cached locally.</li>
+          </ul>
+          <p>Clearing app storage or uninstalling the app removes these files from your device.</p>
+        </article>
 
-  <h2>Changes</h2>
-  <p>
-    If future versions introduce online accounts, cloud saves, or new data processing, this policy and the
-    Google Play Data safety form will be updated before release.
-  </p>
+        <article class="card" id="sharing">
+          <div class="card-head">
+            <span class="icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l8 4v6c0 5-3.4 9.7-8 10-4.6-.3-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/>
+              </svg>
+            </span>
+            <h2>Data Sharing &amp; Permissions</h2>
+          </div>
+          <p>No personal information is sold or shared for advertising or tracking. No third-party ad, analytics, social, or crash-reporting SDK is bundled in Local Pakad!.</p>
+          <ul>
+            <li>Only <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> permissions are requested — strictly to fetch signed mission updates and honor the optional <strong>Wi-Fi only</strong> toggle.</li>
+            <li><strong>No</strong> location, camera, microphone, contacts, phone, notifications, or shared-storage permissions are requested.</li>
+          </ul>
+        </article>
 
-  <h2>Contact</h2>
-  <p>
-    Koli Developers<br>
-    Email: <a href="mailto:kolidevelopers@gmail.com">kolidevelopers@gmail.com</a>
-  </p>
+        <article class="card wide" id="network">
+          <div class="card-head">
+            <span class="icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+              </svg>
+            </span>
+            <h2>Network Requests &amp; Hosting Logs</h2>
+          </div>
+          <p>
+            Bundled missions and offline voice clips require <strong>no internet connection</strong>. When Content Updates are enabled in a release build,
+            the app sends unauthenticated HTTPS GET requests (no login, no embedded token) to <strong>GitHub Releases</strong>
+            (<a href="https://github.com/ashwinsapkale65/Local_Pakad_Content" target="_blank" rel="noopener noreferrer">ashwinsapkale65/Local_Pakad_Content</a>)
+            through approved GitHub download hosts:
+          </p>
+          <div class="hosts" aria-label="Approved GitHub download hosts">
+            <span class="host-chip">github.com</span>
+            <span class="host-chip">objects.githubusercontent.com</span>
+            <span class="host-chip">release-assets.githubusercontent.com</span>
+            <span class="host-chip">github-releases.githubusercontent.com</span>
+            <span class="host-chip">raw.githubusercontent.com</span>
+          </div>
+          <p>
+            GitHub may automatically process standard HTTP request metadata (such as IP address, timestamp, requested path, and user agent)
+            for delivery and security under the
+            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.
+          </p>
+          <div class="callout">
+            The app itself does not intentionally transmit your name, email, location, contacts, device/advertising IDs, camera, microphone, or gameplay progress to <strong>Koli Developers</strong> or third parties. Verify Google Play Data safety answers against the exact release build before publishing.
+          </div>
+        </article>
+
+        <article class="card" id="children">
+          <div class="card-head">
+            <span class="icon gold" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>
+              </svg>
+            </span>
+            <h2>Children's Privacy</h2>
+          </div>
+          <p>
+            Local Pakad! is designed for <strong>everyone (all ages)</strong> and does not knowingly collect personal information from children or other users.
+          </p>
+          <p>
+            There is no account creation, chat, user-generated content, or behavioral advertising. If you believe personal information was sent to us (for example, by email), please contact
+            <a href="mailto:kolidevelopers@gmail.com">kolidevelopers@gmail.com</a> and we will remove it.
+          </p>
+        </article>
+
+        <article class="card" id="changes">
+          <div class="card-head">
+            <span class="icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/>
+              </svg>
+            </span>
+            <h2>Policy Updates</h2>
+          </div>
+          <p>
+            If future versions introduce online accounts, cloud saves, or new data processing, this policy and the Google Play Data safety form will be updated here before those features release.
+          </p>
+          <p>
+            Every downloadable mission package is verified with an RSA-3072 signature and SHA-256 checksums before it is cached or opened.
+          </p>
+        </article>
+
+        <article class="card wide" id="choices">
+          <div class="card-head">
+            <span class="icon gold" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/>
+              </svg>
+            </span>
+            <h2>Your Choices &amp; Data Deletion</h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span class="step-num">1</span>
+              <strong>Play Offline</strong>
+              <span>All bundled Mumbai missions and voices work with no connection.</span>
+            </div>
+            <div class="step">
+              <span class="step-num">2</span>
+              <strong>Wi-Fi Only</strong>
+              <span>Toggle <em>Settings → Content Updates → Wi-Fi only</em> to block mobile downloads.</span>
+            </div>
+            <div class="step">
+              <span class="step-num">3</span>
+              <strong>Clear Cache</strong>
+              <span>Use <em>Clear unused files</em> in Content Updates to remove orphaned or partial files.</span>
+            </div>
+            <div class="step">
+              <span class="step-num">4</span>
+              <strong>Erase All Data</strong>
+              <span>Clear Android app storage or uninstall to delete all local saves and cached files.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <section class="contact-card" id="contact" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">Questions or Privacy Requests?</h2>
+          <p><strong>Koli Developers</strong> · Package <code>com.koli.localpakad</code> · Effective 2026-12-22</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:kolidevelopers@gmail.com">kolidevelopers@gmail.com</a>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Koli Developers · Local Pakad! (लोकल पकड!)</span>
+      <span>
+        Zero tracking · Zero third-party scripts ·
+        <a href="https://github.com/ashwinsapkale65/Local_Pakad_Content" target="_blank" rel="noopener noreferrer">GitHub Releases Feed</a>
+      </span>
+    </footer>
+  </div>
 </body>
 </html>
